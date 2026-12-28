@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: hireflow-ai-service
+    runtime: docker
+    dockerfilePath: ./infrastructure/docker/Dockerfile.ai
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: AI_SERVICE_SECRET
+        generateValue: true
+      - key: EMBEDDING_DIMENSION
+        value: "384"
+
+  - type: web
+    name: hireflow-api
+    runtime: docker
+    dockerfilePath: ./infrastructure/docker/Dockerfile.api
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_PORT
+        value: "4000"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: "none"
+      - key: STORAGE_DRIVER
+        value: "local"
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: AI_SERVICE_SECRET
+        fromService:
+          type: web
+          name: hireflow-ai-service
+          envVarKey: AI_SERVICE_SECRET

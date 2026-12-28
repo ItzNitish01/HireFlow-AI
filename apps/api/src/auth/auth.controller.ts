@@ -23,25 +23,28 @@ export class AuthController {
 
   private setAuthCookies(res: Response, accessToken: string, refreshToken: string) {
     const secure = this.configService.get<boolean>('COOKIE_SECURE') ?? false;
+    const sameSite = this.configService.get<'lax' | 'strict' | 'none'>('COOKIE_SAME_SITE') ?? 'lax';
     res.cookie('access_token', accessToken, {
       httpOnly: true,
       secure,
-      sameSite: 'lax',
+      sameSite,
       path: '/',
       maxAge: 15 * 60 * 1000,
     });
     res.cookie('refresh_token', refreshToken, {
       httpOnly: true,
       secure,
-      sameSite: 'lax',
+      sameSite,
       path: '/api/v1/auth',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
   }
 
   private clearAuthCookies(res: Response) {
-    res.clearCookie('access_token', { path: '/' });
-    res.clearCookie('refresh_token', { path: '/api/v1/auth' });
+    const secure = this.configService.get<boolean>('COOKIE_SECURE') ?? false;
+    const sameSite = this.configService.get<'lax' | 'strict' | 'none'>('COOKIE_SAME_SITE') ?? 'lax';
+    res.clearCookie('access_token', { httpOnly: true, secure, sameSite, path: '/' });
+    res.clearCookie('refresh_token', { httpOnly: true, secure, sameSite, path: '/api/v1/auth' });
   }
 
   @Post('register')

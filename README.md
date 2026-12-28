@@ -14,7 +14,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
-[Explore Features](#-features-by-portal) · [Architecture](#-system-architecture) · [Demo Accounts](#-demo-accounts) · [Quick Start](#-quick-start) · [Author](#-author)
+[Live Preview](#-visual-walkthrough) · [Features](#-features-by-portal) · [Architecture](#-system-architecture) · [Demo Accounts](#-demo-accounts) · [Quick Start](#-quick-start) · [Author](#-author)
 
 </div>
 
@@ -37,8 +37,29 @@ It was engineered to demonstrate end-to-end SaaS craftsmanship across frontend U
 
 ---
 
+## Visual Walkthrough
+
+<p align="center">
+  <img src="docs/screenshots/walkthrough.gif" alt="HireFlow AI walkthrough showing Landing Page, AI Match Sandbox, Candidate Dashboard, Recruiter Kanban Pipeline, and Admin Dashboard" width="900" />
+</p>
+
+| Landing Page | Interactive AI Match Sandbox (No Login) |
+| :---: | :---: |
+| ![HireFlow AI Landing Page](docs/screenshots/landing.png) | ![Interactive AI Match Sandbox with Recharts 5-factor breakdown](docs/screenshots/ai-sandbox.png) |
+
+| Candidate Dashboard | Recruiter Drag-and-Drop Kanban Pipeline |
+| :---: | :---: |
+| ![Candidate Dashboard with profile completion and AI job recommendations](docs/screenshots/candidate-dashboard.png) | ![Recruiter Applicant Tracking Kanban Pipeline](docs/screenshots/recruiter-kanban.png) |
+
+| Admin Platform Overview |
+| :---: |
+| ![Admin Platform Administration Dashboard](docs/screenshots/admin-dashboard.png) |
+
+---
+
 ## Contents
 
+- [Visual Walkthrough](#-visual-walkthrough)
 - [System Architecture](#-system-architecture)
 - [Features by Portal](#-features-by-portal)
 - [Explainable AI Matching Formula](#-explainable-ai-matching-formula)
@@ -198,6 +219,13 @@ npm run prisma:seed
    python -m uvicorn app.main:app --reload --port 8000 --app-dir apps/ai-service
    ```
    *(Using `python -m uvicorn` also avoids Windows Application Control policies that can block `uvicorn.exe`.)*
+
+### Option C — Deploy to Production (Vercel + Render + Neon)
+
+This repository includes a ready-to-use **[`render.yaml`](render.yaml)** Blueprint (fixing `Dockerfile.api` entrypoint and supporting cross-origin `HttpOnly` cookies via `COOKIE_SAME_SITE=none`):
+
+1. **Backend & AI Service (Render)**: Create a new **Blueprint** pointing to this repo — it provisions `hireflow-ai-service` and `hireflow-api` with auto-generated secrets. Set `DATABASE_URL` (Neon), `CORS_ORIGIN` (your Vercel URL), and `AI_SERVICE_URL` (your Render AI service HTTPS URL).
+2. **Frontend (Vercel)**: Import this repo, set **Root Directory** to `apps/web`, and set `NEXT_PUBLIC_API_URL=https://<your-render-api>.onrender.com/api/v1`.
 
 ### Service URLs
 

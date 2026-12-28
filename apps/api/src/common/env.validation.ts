@@ -23,6 +23,7 @@ const envSchema = z.object({
     .string()
     .transform((v) => v === 'true')
     .default('false'),
+  COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).default('lax'),
   AI_SERVICE_URL: z.string().url().default('http://localhost:8000'),
   AI_SERVICE_SECRET: z
     .string()
