@@ -1,0 +1,29 @@
+{
+  "name": "hireflow-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HireFlow AI — AI-Powered Recruitment & Applicant Tracking SaaS Platform",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@hireflow/web",
+    "dev:api": "npm run start:dev --workspace=@hireflow/api",
+    "build": "npm run build --workspace=@hireflow/shared-types && npm run build --workspace=@hireflow/ui && npm run build --workspace=@hireflow/api && npm run build --workspace=@hireflow/web",
+    "build:packages": "npm run build --workspace=@hireflow/shared-types && npm run build --workspace=@hireflow/ui",
+    "build:api": "npm run build --workspace=@hireflow/api",
+    "build:web": "npm run build --workspace=@hireflow/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "prisma:generate": "npm run prisma:generate --workspace=@hireflow/api",
+    "prisma:migrate": "npm run prisma:migrate --workspace=@hireflow/api",
+    "prisma:seed": "npm run prisma:seed --workspace=@hireflow/api"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
