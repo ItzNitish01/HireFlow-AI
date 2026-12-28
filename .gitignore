@@ -25,9 +25,9 @@ build/
 !.env.example
 
 # Storage & Uploads (local dev fallback)
-uploads/
-storage/
-apps/api/storage/
+/uploads/
+/storage/
+/apps/api/storage/
 
 # Logs
 logs/
